@@ -1,0 +1,158 @@
+<!--
+  Single-file personal profile
+
+  How to modify:
+  - Replace "Your Name" (search for the text) with your real name.
+  - Replace avatar image at `assets/avatar.svg` (or swap the <img> to your photo path).
+  - Update CSS variables in the <style> :root block to change colors (--bg, --text, --accent, etc.).
+  - Edit project cards in the "Selected Work" section; replace images in `assets/`.
+  - Update contact email in the Contact section.
+  - This page intentionally contains no JavaScript. Keep edits to HTML/CSS for maximum compatibility.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Your Name — Professional Profile</title>
+  <meta name="description" content="Professional profile of Your Name — developer and designer.">
+  <style>
+    /*
+      Style notes:
+      - Change the site colors and background by editing the CSS variables below in :root.
+        --bg         : background image
+        --text       : main text color
+        --muted      : secondary / muted text
+        --accent     : primary accent (buttons, links)
+        --card       : card / panel background
+      - Adjust spacing by editing .wrap padding and section paddings.
+      - For dark mode, add a .dark class on <html> and override variables.
+    */
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      /* Example background image from Unsplash */
+      background-image: url("https://images.unsplash.com/photo-1506744038136-46273834b3fb");
+      background-size: cover;        /* Make image cover the whole screen */
+      background-position: center;   /* Center the image */
+      background-attachment: fixed;  /* Stays fixed while scrolling */
+      background-repeat: no-repeat;  /* No repeat */
+      height: 100vh;
+      font-family: Arial, sans-serif;
+      color: white; /* Make all text white */
+    }
+
+    .wrap { max-width: 920px; margin: 0 auto; padding: 28px; border-radius: 12px; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,0.2); }
+    .brand { font-weight: 700; letter-spacing: 0.3px; color: #ffffff; }
+    
+    /* Separated gradient borders for nav */
+    nav {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border-top: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-bottom: 4px solid transparent;
+      border-left: 4px solid transparent;
+      background: 
+        linear-gradient(to right, skyblue, darkblue) top,
+        linear-gradient(to bottom, skyblue, darkblue) right,
+        linear-gradient(to left, skyblue, darkblue) bottom,
+        linear-gradient(to top, skyblue, darkblue) left;
+      background-size: 100% 4px, 4px 100%, 100% 4px, 4px 100%;
+      background-repeat: no-repeat;
+      background-origin: border-box;
+      background-clip: border-box;
+      
+    }
+
+    nav a { margin-left: 16px; color: black; text-decoration: none; font-size: 0.95rem; }
+    .hero { padding: 48px 0; }
+    h1, h2, h3 { color: #ffffff; }
+    .lead { color: #ffffff; max-width: 58ch; margin: 6px 0 18px; }
+    .btn { display: inline-block; padding: 8px 14px; border-radius: 8px; background: #0ea5a9; color: white; text-decoration: none; }
+    .muted { color: #ffffff; } 
+    section { padding: 28px 0; border-bottom: 1px solid rgba(255,255,255,0.2); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 12px; }
+    .card { background: rgba(0,0,0,0.6); padding: 14px; border-radius: 8px; color: #fff; }
+    footer { padding: 18px 0; text-align: center; color: #ffffff; font-size: 0.9rem; }
+    @media (max-width:680px) {
+      .wrap { padding: 16px; }
+      .hero { padding: 28px 0; }
+      nav a { margin-left: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div style="display:flex;align-items:center;gap:12px">
+        <!-- Avatar: replace the `src` with your photo (square image recommended) -->
+        <img src="asset/541634697_1565422901500340_8474020873997260534_n.jpg" alt="Avatar" width="64" height="64" style="border-radius:12px;flex:0 0 64px;object-fit:cover"/>
+        <div>
+          <!-- Brand: your display name -->
+          <div class="brand">Jade S.Jardenico</div>
+          <div class="muted" style="font-size:0.9rem">Developer • Designer • Problem-solver</div>
+        </div>
+      </div>
+      <div class="wrap">
+        <nav aria-label="Primary" class="box">
+          <a href="#about" target="_blank" rel="noopener noreferrer">About</a>
+          <a href="#work" target="_blank" rel="noopener noreferrer">Work</a>
+          <a href="#contact" target="_blank" rel="noopener noreferrer">Contact</a>
+        </nav>
+      </div>      
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Hi — Jade S. Jardenico</h1>
+        <p class="lead">Hi I'm a student at Holly Child Central College if you want to know about me scroll down.</p>
+        <p><a class="btn" href="#contact">Get in touch</a></p>
+      </section>
+
+      <!-- About: update this section with a short bio, location, and interests -->
+      <section id="about">
+        <h2>About</h2>
+        <p>I am a student still studying software engineer with experience in web and native applications. I focus on delivering pleasant user experiences while keeping code simple and testable. My strengths include system design, front-end engineering, and collaboration with cross-functional teams.</p>
+        <ul class="muted" style="padding-left:1rem;margin-top:12px">
+          <li>Location: litte baguio Surallah, South Cotabato</li>
+          <li>Availability: Open to opportunities</li>
+          <li>Interests: Performance, accessibility, design systems</li>
+        </ul>
+      </section>
+
+      <!-- Selected Work: duplicate .card blocks to add projects. Replace images in assets/ -->
+      <section id="work">
+        <h2>Selected Work</h2>
+        <div class="grid">
+          <article class="card">
+            <img src="asset/541634697_1565422901500340_8474020873997260534_n.jpg" alt="Project 1" style="width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:10px"/>
+            <h3 style="margin-top:0">Project Title</h3>
+            <p class="muted">Short summary describing the project, your role, the impact, and tech used.</p>
+          </article>
+          <article class="card">
+            <img src="IMG_2606.jpeg" alt="Project 2" style="width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:10px"/>
+            <h3 style="margin-top:0">Project Title</h3>
+            <p class="muted">Short summary describing the project, your role, the impact, and tech used.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Contact: set your email and links here -->
+      <section id="contact">
+        <h2>Contact</h2>
+        <p class="muted">Interested in working together? Email me at <a href="  Jade Jardenico.com">Jade Jardenico.com</a> or connect on <a href="#">LinkedIn</a>.</p>
+      </section>
+    </main>
+
+    <footer>
+      <!-- Footer: update year/name if desired -->
+      &copy; 2025 Jade Jardenico — Built with clarity.
+    </footer>
+  </div>
+</body>
+</html>
